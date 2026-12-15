@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mirror Quay — Spot the Seven</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <header id="hud">
+    <div id="brand">
+      <h1>Mirror Quay</h1>
+      <p id="level-line">Level 1 of 6 · Harbor Dawn</p>
+    </div>
+    <div id="counter" aria-live="polite">
+      <span id="remaining">7</span>
+      <span id="remaining-label">differences remain</span>
+      <span id="found-line">Found 0 / 7</span>
+    </div>
+    <div id="clock-box">
+      <span id="clock">2:30</span>
+      <div id="time-track"><div id="time-fill"></div></div>
+      <span id="score-line">Score 0 · Combo ×1</span>
+    </div>
+  </header>
+
+  <section id="panels">
+    <figure class="panel-wrap">
+      <canvas id="panel-left" width="600" height="440"></canvas>
+      <figcaption>THE ORIGINAL</figcaption>
+    </figure>
+    <div id="versus" aria-hidden="true">≠</div>
+    <figure class="panel-wrap">
+      <canvas id="panel-right" width="600" height="440"></canvas>
+      <figcaption>THE IMPOSTOR</figcaption>
+    </figure>
+  </section>
+
+  <footer id="controls">
+    <div id="level-dots" role="group" aria-label="Choose a level"></div>
+    <p id="message">Click either picture where the two disagree. Seven lies hide in every scene.</p>
+    <div id="tools">
+      <button id="tool-hint" type="button">◉ Hint Lens <b>×3</b> <kbd>H</kbd></button>
+      <button id="tool-freeze" type="button">❄ Freeze Clock <b>×2</b> <kbd>F</kbd></button>
+      <button id="tool-reveal" type="button">✦ Reveal One <b>×1</b> <kbd>R</kbd></button>
+      <button id="tool-pause" type="button">❚❚ Pause <kbd>P</kbd></button>
+      <button id="tool-sound" type="button">♪ Sound On <kbd>M</kbd></button>
+    </div>
+    <p id="keys">Mouse: click a difference · Arrows + Enter: keyboard hunt · Tab: switch panel · Wrong click: −5s</p>
+  </footer>
+
+  <div id="overlay" hidden>
+    <div id="overlay-card">
+      <h2 id="overlay-title">Scene cleared</h2>
+      <p id="overlay-stars">★★★</p>
+      <p id="overlay-body"></p>
+      <button id="overlay-next" type="button">Next scene →</button>
+    </div>
+  </div>
+</main>
+<script src="src/levels.js"></script>
+<script src="src/scene-painter.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>
